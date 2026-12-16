@@ -4,11 +4,11 @@ Windows標準のRDPコントロール(`mstscax.dll`)を使う、タブ式のRDP�
 
 ## 使い方
 
-このツールだけ個別の `.venv` を使います。
-
 ```powershell
-uv run --directory C:\opt\booyaa\tools\rdp_client rdp_client
+rdp_client
 ```
+
+コマンドは booyaa の `bootstrap.ps1` で使えるようになります。このリポジトリだけで使う場合は `uv run rdp_client` で起動します。
 
 1. 左下の「新規」で接続先を登録します。
 2. 一覧でダブルクリック、または「接続」を押します。パスワードを保存していなければ、ここで入力します。
@@ -51,5 +51,6 @@ RDPコントロールには Unicode 送信の設定がありません。ただ�
 * `QAxWidget`(PySide6)は、このコントロールのイベントを受け取れないため使っていません。ATL のウィンドウに
   埋め込み、`comtypes` で操作しています。
 * PySide6 は free-threading 版の Python に対応していないため、`.python-version` で通常版を指定し、
-  ワークスペースから外しています。
+  ワークスペースから外しています。`pyproject.toml` の `[tool.booyaa]` を見て、`bootstrap.ps1` が
+  専用の `.venv` を作り、`scripts/update-bin.ps1` がそれを使う起動スクリプトを作ります。
 * テスト: `uv run pytest`

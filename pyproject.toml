@@ -19,6 +19,11 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/rdp_client"]
 
+# booyaa の bootstrap / scripts/update-bin が読む設定
+[tool.booyaa]
+own-venv = true    # ワークスペース共有ではなく、このフォルダの .venv で動かす
+os = "windows"     # このOSでだけ起動スクリプトを作る
+
 [dependency-groups]
 dev = [
     "pytest>=8",
